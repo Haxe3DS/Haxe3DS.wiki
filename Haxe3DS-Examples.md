@@ -2,6 +2,7 @@ Current Examples that's available.
 
 <details>
   <summary><h2>FileBrowser.hx</h2></summary>
+
 ```hx
 /**
  * File Manager handling for 3DS's SDMC.
@@ -91,4 +92,5 @@ function main() {
 	GFX.exit();
 }
 ```
+
 </details>
