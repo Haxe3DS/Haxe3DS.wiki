@@ -51,19 +51,20 @@ function main() {
 	Console.init(GFX_TOP);
 	printDirectories();
 
+    // Main Loop.
 	while (APT.mainLoop()) {
 		HID.scanInput();
-		if (HID.keyPressed(Key.START)) {
+		if (HID.keyPressed(Key.START)) { // Break and exit if user pressed [START]
 			break;
 		}
 
-		if (HID.keyPressed(Key.DUP)) {
+		if (HID.keyPressed(Key.DUP)) { // Goes up by -1
 			index--;
 			printDirectories();
-		} else if (HID.keyPressed(Key.DDOWN)) {
+		} else if (HID.keyPressed(Key.DDOWN)) { // Goes down by -1
 			index++;
 			printDirectories();
-		} else if (HID.keyPressed(Key.A)) {
+		} else if (HID.keyPressed(Key.A)) { // Open File/Dir.
 			final f:String = path.substr(6, -1) + contents[index];
 			if (!FS.exists(f)) { // It doesn't exist!
 				continue;
