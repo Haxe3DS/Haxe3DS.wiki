@@ -11,7 +11,7 @@ Current Examples that's available.
  * 		   A - Open File
  * 		   B - Go back to root of directory.
  *   DPAD UP - Decrement Index
- * DPAD Down - Increment Index
+ * DPAD DOWN - Increment Index
  * 		   Y - Close File (only if read)
  * 	   START - Exit
  */
