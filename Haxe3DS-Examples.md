@@ -25,15 +25,16 @@ var path:String = "sdmc:/";
 var contents:Array<String> = FS.readDirectory(path);
 var index:Int = 0;
 
+// This clears the console and fills it with files and dirs.
 function printDirectories() {
 	index = index >= contents.length ? contents.length-1 : index < 0 ? 0 : index;
 
 	Console.clear();
 	for (i in -12+index...12+index) {
-		if (i < 0) {
+		if (i < 0) { // Print nothing and continue
 			Sys.println("");
 			continue;
-		} else if (i >= contents.length) {
+		} else if (i >= contents.length) { // Too high of contents
 			break;
 		}
 
@@ -41,9 +42,11 @@ function printDirectories() {
 	}
 }
 
+// Current function that's gonna run.
 function main() {
 	untyped __include__("3ds.h");
 	
+    // Initializer.
 	GFX.initDefault();
 	Console.init(GFX_TOP);
 	printDirectories();
@@ -62,33 +65,35 @@ function main() {
 			printDirectories();
 		} else if (HID.keyPressed(Key.A)) {
 			final f:String = path.substr(6, -1) + contents[index];
-			if (!FS.exists(f)) {
-				Sys.println(f);
+			if (!FS.exists(f)) { // It doesn't exist!
 				continue;
 			}
 
-			if (FS.isFile(f)) {
+			if (FS.isFile(f)) { // File
+                // Both clear and read the file.
 				Console.clear();
 				Sys.println(ConsoleColor.borderBlue + FS.readFile(path + f));
 				Sys.println(ConsoleColor.borderBlack + "Press Y to quit reading.");
 
+                // Waiter until pressing [Y]
 				while (APT.mainLoop()) {
 					HID.scanInput();
 					if (HID.keyPressed(Key.Y)) break;
 				}
-			} else {
-				path += f + "/";
+			} else { // Directory.
+				path += '$f/';
 				contents = FS.readDirectory(path);
 			}
 
 			printDirectories();
-		} else if (HID.keyPressed(Key.B)) {
+		} else if (HID.keyPressed(Key.B)) { // Back to the root.
 			path = "sdmc:/";
 			contents = FS.readDirectory(path);
 			printDirectories();
 		} 
 	}
 
+    // Cleanup.
 	GFX.exit();
 }
 ```
