@@ -27,10 +27,10 @@ You will need to install the necessary stuff provided.
 
 You successfully installed both DKP and Haxe, Good!
 
-1. Download the template.zip file: https://github.com/NAEL2XD/Haxe3DS/blob/main/template.zip
+1. Download the template.zip file: https://github.com/Haxe3DS/Haxe3DS/blob/main/template.zip
 2. When downloaded, extract the zip file and open to it's directory.
 3. Open up CMD and execute this command: `haxelib newrepo`, it should create a haxelib repo for all your haxe libraries.
-4. Now execute this command: `haxelib git haxe3ds https://github.com/NAEL2XD/Haxe3DS.git`, it should install the repo for this.
+4. Now execute this command: `haxelib git haxe3ds https://github.com/Haxe3DS/Haxe3DS.git`, it should install the repo for this.
 5. Upon installing the haxelib, execute this command: `cp -a ./.haxelib/haxe3ds/git/assets/build.py .`, it will copy the build.py file to this project.
 6. Now execute this command `python build.py -g` to create the .json structure, then optionally edit the json to change the behavior for how the project should act.
 7. For the moment of truth, execute this command: `python build.py -c`, it should fully compile!
